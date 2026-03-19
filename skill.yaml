@@ -1,0 +1,101 @@
+# OpenPAVE Skills Bridge
+# Import and manage SKILL.md-based agent skills from GitHub
+
+name: skills
+version: 1.0.0
+description: Import and manage SKILL.md-based agent skills from GitHub repositories. Bridge between the npx-skills ecosystem and PAVE.
+
+author:
+  name: cnrai
+  url: https://github.com/cnrai
+
+license: MIT
+homepage: https://github.com/cnrai/openpave-skills
+repository: cnrai/openpave-skills
+
+pattern: sandbox
+entrypoint: index.js
+
+commands:
+  - name: add
+    description: Add a skill from a GitHub repo (owner/repo format)
+    args:
+      - <repo>
+    options:
+      - --branch <branch>
+      - --json
+      - --summary
+
+  - name: remove
+    description: Remove an installed agent skill
+    args:
+      - <name>
+    options:
+      - --json
+      - --summary
+
+  - name: list
+    description: List all installed agent skills
+    options:
+      - --json
+      - --summary
+
+  - name: info
+    description: Show details of an installed agent skill
+    args:
+      - <name>
+    options:
+      - --json
+      - --summary
+
+  - name: context
+    description: Output all active skill instructions (for PAVE context injection)
+    options:
+      - --skill <name>
+      - --json
+      - --summary
+
+tokens: {}
+
+permissions:
+  fs.read:
+    - "*"
+  fs.write:
+    - "tmp/*"
+    - /tmp/*
+  network:
+    - api.github.com
+    - github.com
+    - raw.githubusercontent.com
+  modules:
+    - fs
+    - path
+    - https
+    - url
+  system:
+    - node
+    - mkdir
+    - rm
+    - stat
+
+platforms:
+  - darwin
+  - linux
+  - win32
+
+engines:
+  node: ">=16.0.0"
+
+keywords:
+  - skills
+  - agent-skills
+  - skill-md
+  - bridge
+  - context
+  - instructions
+  - impeccable
+  - cursor
+  - claude-code
+
+category: developer-tools
+icon: "\U0001F9E9"
